@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <title>Portafolio</title>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="header__nav main-nav">
+        <ul class="main-nav__list main-list">
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#home">ENTRADA</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#about">SOBRE MI</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#skills">MIS HABILIDADES</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#feedback">RETROALIMENTACIÓN</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Vista previa -->
+      <section class="main__home home" id="home">
+        <h1 class="home__title">Estefano</h1>
+        <p class="home__subtitle">Mi vida</p>
+      </section>
+
+      <!-- Acerca de mí -->
+      <section class="main__about about" id="about">
+        <h2 class="about__title">SOBRE MI</h2>
+        <div class="about__info info-block">
+          <p class="info-block__text">
+            Soy una persona que le gusta lo simple: dormir, la música, el deporte (sobre todo nadar) y aprender a crear proyectos en la computadora.
+          </p>
+          <img
+            class="info-block__img"
+            src="../static/img/jjk.jpeg"
+            alt="me"
+            width="250"
+            height="250"
+          />
+        </div>
+      </section>
+
+      <!-- Sección de competencias -->
+      <section class="main__skills skills" id="skills">
+        <h2 class="skills__title">MIS HABILIDADES</h2>
+
+        <!-- Descripción de competencias -->
+        <p class="skills__desc">
+          Competencias principales: trabajo en equipo, resolución de problemas, creatividad en diseño digital y manejo básico de herramientas de programación (Python, HTML/CSS). Me esfuerzo por aprender rápido y aplicar lo que estudio en proyectos reales.
+        </p>
+
+        <!-- Formulario único que maneja botones de proyecto y feedback -->
+        <form action="/" method="POST">
+          <ul class="skills__list skills-list">
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/natacion.jpeg"
+                alt="natacion"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Me gusta el deporte, sobre todo natación.</span>
+              <input class="skill__button" type="submit" name="button_python" value="SHOW PROJECT">
+            </li>
+
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/muythai.webp"
+                alt="muaythai"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Me gustan las artes marciales, sobre todo el Muay Thai.</span>
+              <input class="skill__button" type="submit" name="button_discord" value="SHOW PROJECT">
+            </li>
+
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/dormir.webp"
+                alt="dormir"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Me gusta dormir mucho.</span>
+              <input class="skill__button" type="submit" name="button_html" value="SHOW PROJECT">
+            </li>
+
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/diseño.webp"
+                alt="diseno"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Me gusta diseñar cosas en la PC.</span>
+              <a class="skill__button" href="/proyecto/python" target="_blank">SHOW PROJECT</a>
+            </li>
+          </ul>
+
+          <!-- NOTA: el formulario también contiene los campos de feedback para que todo se envíe a la misma ruta '/' -->
+          <div class="feedback-compact" style="margin-top: 1rem;">
+            <input type="email" name="email" id="email" class="form__input" placeholder="Ingrese E-mail (opcional al mostrar proyecto)">
+            <textarea name="text" id="text" class="form__input" cols="40" rows="3" placeholder="Comentario (opcional al mostrar proyecto)"></textarea>
+          </div>
+        </form>
+
+        <!-- Bloques de proyecto dinámicos (cada uno aparece si la variable booleana correspondiente es 'True') -->
+        {% if button_python %}
+        <div class="skills__project project" id="project-python">
+          <img class="project__img" src="../static/img/python-project.png" alt="project python" width="500">
+          <div class="project__meta">
+            <h3>Proyecto: Aplicación Python</h3>
+            <p>Pequeña app que demo de Python.</p>
+            <a class="project__link" href="https://github.com/tuusuario/proyecto-python" target="_blank">Abrir en GitHub</a>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if button_discord %}
+        <div class="skills__project project" id="project-discord">
+          <img class="project__img" src="../static/img/discord-project.png" alt="project discord" width="500">
+          <div class="project__meta">
+            <h3>Proyecto: Bot / Sistema</h3>
+            <p>Proyecto relacionado con automatización/artes marciales (ejemplo).</p>
+            <a class="project__link" href="https://github.com/tuusuario/proyecto-discord" target="_blank">Abrir en GitHub</a>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if button_html %}
+        <div class="skills__project project" id="project-html">
+          <img class="project__img" src="../static/img/html-project.png" alt="project html" width="500">
+          <div class="project__meta">
+            <h3>Proyecto: Página HTML/CSS</h3>
+            <p>Ejemplo de sitio web estático con HTML y CSS.</p>
+            <a class="project__link" href="https://github.com/tuusuario/proyecto-html" target="_blank">Abrir en GitHub</a>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if button_db %}
+        <div class="skills__project project" id="project-db">
+          <img class="project__img" src="../static/img/db-project.png" alt="project db" width="500">
+          <div class="project__meta">
+            <h3>Proyecto: Diseño / BD</h3>
+            <p>Proyecto de diseño y manejo básico de datos.</p>
+            <a class="project__link" href="https://github.com/tuusuario/proyecto-db" target="_blank">Abrir en GitHub</a>
+          </div>
+        </div>
+        {% endif %}
+
+      </section>
+
+      <!-- Formulario de contacto / feedback independiente
+           (también se envía a la ruta '/' y tu main.py lo guarda si hay email+text) -->
+      <section class="main__feedback feedback" id="feedback">
+        <h2 class="feedback__title">RETROALIMENTACIÓN</h2>
+        <form action="/" method="POST" class="feedback__form form">
+          <label for="email_full">
+            <input type="email" class="form__input" name="email" id="email_full" placeholder="Ingrese E-mail" required>
+          </label>
+          <label for="text_full">
+            <textarea name="text" class="form__input" id="text_full" cols="70" rows="10" required placeholder="Comentario"></textarea>
+          </label>
+          <button class="form__button" type="submit">ENVIAR</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Pie de página con enlaces a redes sociales -->
+    <footer class="footer">
+      <div class="footer__content">
+        <p>Sígueme en mis redes:</p>
+        <ul class="footer__links">
+          <li><a href="https://github.com/tuusuario" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/tuusuario" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/tuusuario" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/tuusuario" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="footer__copy">
+        <small>© Estefano — Portafolio personal</small>
+      </div>
+    </footer>
+  </body>
+</html>
